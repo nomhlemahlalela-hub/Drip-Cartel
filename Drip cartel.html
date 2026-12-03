@@ -52,6 +52,8 @@ nav.main a:hover,nav.main a.active{color:var(--cyan);border-color:var(--cyan)}
 .ico{position:relative;width:42px;height:42px;display:grid;place-items:center;color:var(--ice);transition:color .2s}
 .ico:hover{color:var(--cyan)}
 .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#cartBtn{width:auto;min-width:42px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line)}
+#cartBtn .cart-label{font-family:var(--tech);font-weight:700;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
 .badge-n{position:absolute;top:2px;right:0;min-width:18px;height:18px;border-radius:9px;background:var(--cyan);color:#03121c;font-family:var(--tech);font-size:.6rem;font-weight:700;display:grid;place-items:center;padding:0 4px}
 .av{width:32px;height:32px;border-radius:50%;background:var(--cyan);color:#03121c;font-family:var(--tech);font-weight:700;font-size:.8rem;display:grid;place-items:center}
 .burger{display:none}
@@ -235,6 +237,7 @@ footer a:hover{color:var(--cyan)}
 .checkout-card .hint{color:var(--muted);margin-bottom:18px}
 .track-result{border:1px solid var(--line);padding:16px;margin-top:18px;display:grid;gap:8px}
 .track-result strong{color:var(--cyan);font-family:var(--tech);letter-spacing:.12em}
+.order-number{font-family:var(--tech);font-weight:900;font-size:1.6rem;letter-spacing:.12em;color:var(--cyan);padding:16px;border:1px solid var(--line);margin:14px 0}
 .track-events{display:grid;gap:8px;margin-top:8px}
 .track-events div{border-left:2px solid var(--cyan);padding-left:10px;color:#b9cad8}
 @media (max-width:760px){.checkout-grid{grid-template-columns:1fr}.checkout-grid .full{grid-column:auto}}
@@ -291,6 +294,9 @@ footer a:hover{color:var(--cyan)}
 .card{background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .2s}
 .card:hover{border-color:var(--cyan)}
 .card-img{position:relative;aspect-ratio:4/4.6}
+.photo-switch{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:4px 8px;background:rgba(3,8,13,.78);font-family:var(--tech);font-size:.65rem;color:var(--ice)}
+.photo-switch button{width:28px;height:28px;display:grid;place-items:center;border:1px solid #496273;color:var(--ice);font-size:1.2rem;line-height:1}
+.photo-switch button:hover{border-color:var(--cyan);color:var(--cyan)}
 .badge{position:absolute;top:12px;left:12px;background:var(--cyan);color:#03121c;font-family:var(--tech);font-weight:700;font-size:.55rem;letter-spacing:.2em;padding:7px 10px;text-transform:uppercase}
 .heart{position:absolute;top:8px;right:8px;width:40px;height:40px;display:grid;place-items:center;background:rgba(3,8,13,.6);color:var(--ice)}
 .heart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
@@ -298,6 +304,8 @@ footer a:hover{color:var(--cyan)}
 .heart.on svg{fill:currentColor}
 .card-b{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card .cat{font-family:var(--tech);font-size:.55rem;letter-spacing:.3em;color:var(--cyan);text-transform:uppercase}
+.card .color-note{font-family:var(--tech);font-size:.62rem;letter-spacing:.08em;color:var(--cyan)}
+.ed-item .color-note{font-family:var(--tech);font-size:.58rem;letter-spacing:.08em;color:#14758b;margin-top:8px}
 .card h3{font-family:var(--body);font-size:1.6rem;font-weight:700;line-height:1.05}
 .card p{color:var(--muted);font-size:1rem;line-height:1.25;flex:1}
 .card .price{font-family:var(--tech);font-weight:900;font-size:1.9rem;color:var(--ice);display:flex;align-items:baseline;gap:6px;margin:6px 0 2px}
@@ -308,6 +316,19 @@ footer a:hover{color:var(--cyan)}
 .sz:hover:not(:disabled){border-color:var(--cyan)}
 .sz.on{background:var(--ice);color:#03121c;border-color:var(--ice)}
 .sz:disabled{color:#3a4d5c;border-color:#15283a;text-decoration:line-through;cursor:not-allowed}
+.review-summary{border-top:1px solid var(--line);padding-top:10px;font-family:var(--tech);font-size:.58rem;letter-spacing:.08em;color:var(--muted)}
+.review-summary strong,.review-stars{color:#ffd166}
+.reviews{border-top:1px solid var(--line);padding-top:10px}
+.reviews summary{cursor:pointer;font-family:var(--tech);font-size:.58rem;letter-spacing:.08em;color:var(--cyan)}
+.review-list{display:grid;gap:10px;margin:12px 0}
+.review-item{border-left:2px solid var(--line);padding-left:10px}
+.review-item strong{font-size:.9rem}
+.review-item p{font-size:.9rem;margin-top:3px}
+.review-form{display:grid;gap:8px;margin-top:12px}
+.review-form label{font-size:.9rem;color:var(--muted)}
+.review-form select,.review-form textarea{width:100%;background:#040c13;border:1px solid #1a3a50;padding:8px;font-size:.95rem}
+.review-form textarea{min-height:64px;resize:vertical}
+.review-form button{justify-self:start;background:var(--cyan);color:#03121c;padding:8px 12px;font-family:var(--tech);font-size:.58rem;font-weight:700;text-transform:uppercase}
 .no-res{grid-column:1/-1;text-align:center;padding:70px 10px;color:var(--muted)}
 .no-res b{display:block;font-family:var(--tech);letter-spacing:.14em;color:var(--ice);margin-bottom:8px}
 
@@ -333,6 +354,7 @@ footer a:hover{color:var(--cyan)}
 }
 @media (max-width:560px){
   .logo small{display:none}
+  #cartBtn{padding:0 8px}
   .stats{gap:26px}
   .row2{grid-template-columns:1fr}
   .find,.find input{width:100%}
@@ -346,6 +368,7 @@ footer a:hover{color:var(--cyan)}
   .card-b{padding:14px 12px}
 }
 @media (max-width:380px){.grid{grid-template-columns:1fr}}
+@media (max-width:380px){#cartBtn .cart-label{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -373,6 +396,7 @@ footer a:hover{color:var(--cyan)}
       <button class="ico" id="wishBtn" aria-label="Saved items"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3 5 6.5 5c2 0 3.5 1.1 5.5 3 2-1.9 3.5-3 5.5-3C21 5 22.8 8.6 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg></button>
       <button class="ico" id="profBtn" aria-label="Sign in or open profile"></button>
       <button class="ico" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6l2-8H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="badge-n" id="cartN" hidden>0</span></button>
+        <button class="ico" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6l2-8H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="cart-label">Cart</span><span class="badge-n" id="cartN" hidden>0</span></button>
       <button class="ico burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -447,7 +471,7 @@ footer a:hover{color:var(--cyan)}
     <div class="news">
       <article><span class="k">SS25 DROP</span><h3>The SS25 collection is live</h3><p>Tracksuits, denim, headwear and bags. Everything from the new drop is in the shop for members.</p></article>
       <article><span class="k">LIMITED</span><h3>Denim set: jacket and cargo pants</h3><p>The full denim fit at R1000. Save R100 against buying the pieces separately.</p></article>
-      <article><span class="k">MEMBERS</span><h3>Join the Cartel</h3><p>Create a profile to save your size, keep a wishlist and check out faster. Use DRIP10 on your first order.</p></article>
+      <article><span class="k">MEMBERS</span><h3>Join the Cartel</h3><p>Create a profile to save your size, keep a wishlist and check out faster.</p></article>
     </div>
   </section>
 
@@ -603,6 +627,8 @@ footer a:hover{color:var(--cyan)}
       </form>
     </div>
   </div>
+
+  
 </div>
 
 <div class="modal" id="trackModal" role="dialog" aria-modal="true" aria-labelledby="trackTitle">
@@ -619,6 +645,23 @@ footer a:hover{color:var(--cyan)}
         <div class="form-actions"><button class="btn fill" type="submit">Find order</button></div>
       </form>
       <div id="trackResult"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="orderSuccessModal" role="dialog" aria-modal="true" aria-labelledby="orderSuccessTitle">
+  <div class="modal-card checkout-card">
+    <button class="x" data-close aria-label="Close order confirmation">×</button>
+    <div class="auth-main">
+      <h3 id="orderSuccessTitle">Your order has been placed</h3>
+      <p class="hint">Your order number</p>
+      <div class="order-number" id="orderSuccessNumber" aria-live="polite"></div>
+      <p class="hint" id="orderSuccessSummary"></p>
+      <div class="form-actions">
+        <a class="btn line" id="orderEmailLink">Email details</a>
+        <a class="btn fill" id="orderSmsLink">Text details</a>
+      </div>
+      <p class="hint" style="margin-top:16px">Your email or messaging app will open with the order details ready. Review and send the message there.</p>
     </div>
   </div>
 </div>
@@ -655,23 +698,23 @@ const FREE_SHIP = 800, SHIP_FEE = 80;  // free shipping over R800, otherwise fla
 // price is in ZAR. cat: tops | bottoms | sets | headwear | accessories
 // out: sizes that are sold out.  limited: true shows under the "Limited" filter.
 const FALLBACK_PRODUCTS = [
-  { id:'beanie',  name:'DC Beanie',            cat:'headwear',    price:80,   sizes:['One size'], tag:'',        img:'images/beanie.jpg',
+  { id:'beanie',  name:'DC Beanie',            cat:'headwear',    price:100,   sizes:['One size'], tag:'',        img:'PICTURES/drip/bean pink.jpeg',
     desc:'Black ribbed knit · embroidered DRIP CARTEL logo · one size fits all' },
-  { id:'jacket',  name:'DC Tracksuit Jacket',  cat:'tops',        price:500,  sizes:['S','M','L','XL','XXL'], out:['XXL'], tag:'New', img:'images/jacket.jpg',
+  { id:'jacket',  name:'DC zip Jacket',  cat:'tops',        price:500,  sizes:['S','M','L','XL','XXL'], out:['XXL'], tag:'New', img:'PICTURES/zip jacket.jpeg', img2:'PICTURES/zip jacket backview.jpeg',
     desc:'Black quarter-zip · white contrast piping · DRIP CARTEL chest logo' },
-  { id:'pants',   name:'DC Tracksuit Pants',   cat:'bottoms',     price:600,  sizes:['S','M','L','XL','XXL'], out:['XXL'], tag:'New', img:'images/pants.jpg',
+  { id:'pants',   name:'DC Tracksuit Full',   cat:'bottoms',     price:900,  sizes:['S','M','L','XL','XXL'], out:['XXL'], tag:'New', img:'PICTURES/drip/tracksuit 900.jpeg',
     desc:'Wide-leg track pants · white piping detail · DC signature leg logo' },
-  { id:'denimjkt',name:'DC Denim Jacket',      cat:'tops',        price:550,  sizes:['S','M','L','XL','XXL'], out:['XXL'], tag:'', img:'images/denim-jacket.jpg',
+  { id:'denimjkt',name:'DC Crop-Top Jacket',      cat:'tops',        price:550,  sizes:['S','M','L','XL','XXL'], out:['XXL'], tag:'', img:'images/denim-jacket.jpg',
     desc:'Washed denim jacket · DRIP CARTEL back embroidery' },
   { id:'cargo',   name:'DC Cargo Pants',       cat:'bottoms',     price:550,  sizes:['S','M','L','XL','XXL'], out:['XXL'], tag:'', img:'images/cargo.jpg',
     desc:'Relaxed cargo fit · utility pockets · DC logo tab' },
-  { id:'denimset',name:'Denim Set: Jacket + Cargo Pants', cat:'sets', price:1000, sizes:['S','M','L','XL','XXL'], out:['XXL'], tag:'Save R100', limited:true, img:'images/denim-set.jpg',
+  { id:'denimset',name:'DC Set: Crop-Top Shirt +   Pants', cat:'sets', price:1000, sizes:['S','M','L','XL','XXL'], out:['XXL'], tag:'Save R100', limited:true, img:'images/denim-set.jpg',
     desc:'His full denim fit · save R100 against buying separately' },
-  { id:'tee',     name:'DC Logo Tee',          cat:'tops',        price:250,  sizes:['S','M','L','XL','XXL'], tag:'', img:'images/tee.jpg',
+  { id:'tee',     name:'DC Logo Tee',          cat:'tops',        price:250,  sizes:['S','M','L','XL','XXL'], tag:'', img:'PICTURES/drip/tshirt 300.jpeg', img2:'PICTURES/tshirt back view.jpeg',
     desc:'Heavyweight cotton tee · DRIP CARTEL chest print' },
-  { id:'cap',     name:'DC Cap',               cat:'headwear',    price:120,  sizes:['One size'], tag:'', img:'images/cap.jpg',
+  { id:'cap',     name:'DC Cap',               cat:'headwear',    price:120,  sizes:['One size'], tag:'', img:'PICTURES/cap.jpeg',
     desc:'Structured six-panel cap · embroidered DC monogram · adjustable strap' },
-  { id:'bag',     name:'DC Crossbody Bag',     cat:'accessories', price:180,  sizes:['One size'], tag:'', img:'images/bag.jpg',
+  { id:'bag',     name:'DC Beanie with DC Logo',     cat:'accessories', price:100,  sizes:['One size'], tag:'', img:'images/bag.jpg',
     desc:'Black utility crossbody · zip pockets · adjustable strap · DC logo' }
 ];
 let PRODUCTS = [];
@@ -692,6 +735,7 @@ const store = {
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 };
 let users = store.get('dc_users', {});
+let productReviews = store.get('dc_reviews', {});
 const state = { user:null, cur:store.get('dc_cur','ZAR'), filter:'all', sort:'featured', q:'', sel:{}, promo:false, after:null, step:1, editing:false };
 { const s = store.get('dc_session', null); if (s && users[s]) state.user = users[s]; }
 const saveUser = () => { if (state.user){ users[state.user.email] = state.user; store.set('dc_users', users); } };
@@ -872,7 +916,7 @@ function renderDrop(){
   $('#edList').innerHTML = DROP.map(([id, label], i) => { const p = byId(id); return `
     <article class="ed-item" data-i="${i}" tabindex="0">
       <span class="k">0${i+1} — ${label}</span>
-      <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+      <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><span class="color-note">Available in multiple colors</span>
       <div class="ed-buy"><div class="big">${bigPrice(p.price)}</div><button class="btn-sm" data-add="${p.id}">+ Cart</button></div>
     </article>`; }).join('');
 }
@@ -894,18 +938,33 @@ function visible(){
 function cardHTML(p){
   const saved = state.user.wish.includes(p.id);
   const sel = state.sel[p.id] || (state.sel[p.id] = defaultSize(p));
+  const reviews = productReviews[p.id] || [];
+  const avgRating = reviews.length ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length : 0;
+  const photos = [p.img, p.img2].filter(Boolean);
   const sizes = p.sizes.map(s => { const out = (p.out || []).includes(s);
     return `<button class="sz${s === sel ? ' on' : ''}" data-s="${s}" ${out ? 'disabled title="Sold out"' : ''} aria-pressed="${s === sel}">${s}</button>`; }).join('');
   return `<article class="card" data-id="${p.id}">
     <div class="card-img ph" style="--img:url('${p.img}')">
       ${p.tag ? `<span class="badge">${esc(p.tag)}</span>` : ''}
       <button class="heart${saved ? ' on' : ''}" data-heart="${p.id}" aria-pressed="${saved}" aria-label="${saved ? 'Remove from' : 'Add to'} saved items">${HEART}</button>
+      ${photos.length > 1 ? `<div class="photo-switch" aria-label="Product photos"><button type="button" data-photo="-1" aria-label="Previous photo">‹</button><span data-photo-count>1 / ${photos.length}</span><button type="button" data-photo="1" aria-label="Next photo">›</button></div>` : ''}
     </div>
     <div class="card-b">
       <span class="cat">${p.cat}</span>
       <h3>${esc(p.name)}</h3>
       <p>${esc(p.desc)}</p>
+      <span class="color-note">Available in multiple colors</span>
       <div class="price">${bigPrice(p.price)}</div>
+      <div class="review-summary" aria-label="${reviews.length ? `${avgRating.toFixed(1)} out of 5 stars from ${reviews.length} reviews` : 'No reviews yet'}">${reviews.length ? `<strong>${'★'.repeat(Math.round(avgRating))}${'☆'.repeat(5 - Math.round(avgRating))}</strong> ${avgRating.toFixed(1)} · ${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'}` : 'No reviews yet'}</div>
+      <details class="reviews">
+        <summary>Reviews (${reviews.length}) · Read or write a review</summary>
+        <div class="review-list">${reviews.length ? reviews.map(review => `<div class="review-item"><strong>${esc(review.name)} <span class="review-stars" aria-label="${review.rating} out of 5 stars">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</span></strong><p>${esc(review.text)}</p></div>`).join('') : '<p>No reviews yet. Be the first to share your thoughts.</p>'}</div>
+        <form class="review-form" data-review-form="${p.id}">
+          <label>Rating<select name="rating" required><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label>
+          <label>Your review<textarea name="text" maxlength="500" required placeholder="How was the fit and quality?"></textarea></label>
+          <button type="submit">Post review</button>
+        </form>
+      </details>
       <div class="sizes" role="group" aria-label="Size">${sizes}</div>
       <button class="btn fill sm full" data-cardadd="${p.id}">Add to cart</button>
     </div>
@@ -925,6 +984,13 @@ $('#filters').addEventListener('click', e => { const b = e.target.closest('[data
 $('#q').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); renderShop(); });
 $('#sort').addEventListener('change', e => { state.sort = e.target.value; renderShop(); });
 $('#grid').addEventListener('click', e => {
+  const photo = e.target.closest('[data-photo]');
+  if (photo){
+    const card = photo.closest('.card'), product = byId(card.dataset.id), photos = [product.img, product.img2].filter(Boolean);
+    const image = card.querySelector('.card-img'), count = card.querySelector('[data-photo-count]');
+    const current = Number(image.dataset.photoIndex || 0), next = (current + Number(photo.dataset.photo) + photos.length) % photos.length;
+    image.dataset.photoIndex = next; image.style.setProperty('--img', `url('${photos[next]}')`); count.textContent = `${next + 1} / ${photos.length}`; return;
+  }
   const sz = e.target.closest('.sz');
   if (sz && !sz.disabled){
     const card = sz.closest('.card');
@@ -934,6 +1000,21 @@ $('#grid').addEventListener('click', e => {
   const add = e.target.closest('[data-cardadd]');
   if (add){ const p = byId(add.dataset.cardadd); addToCart(p.id, state.sel[p.id] || defaultSize(p)); return; }
   const h = e.target.closest('[data-heart]'); if (h) toggleWish(h.dataset.heart);
+});
+$('#grid').addEventListener('submit', e => {
+  const form = e.target.closest('[data-review-form]');
+  if (!form) return;
+  e.preventDefault();
+  const text = form.elements.text.value.trim();
+  if (!text) return;
+  const id = form.dataset.reviewForm;
+  productReviews[id] = productReviews[id] || [];
+  productReviews[id].unshift({ name:state.user.name, rating:Number(form.elements.rating.value), text, date:Date.now() });
+  store.set('dc_reviews', productReviews);
+  renderShop();
+  const reviewDetails = $(`[data-id="${id}"] .reviews`);
+  if (reviewDetails) reviewDetails.open = true;
+  toast('Review posted');
 });
 function toggleWish(id){
   const w = state.user.wish, i = w.indexOf(id);
@@ -1030,6 +1111,15 @@ function updateCheckoutFields(){
   $('#co-voucher-wrap').hidden = !voucher;
   $('#co-voucher').required = voucher;
 }
+function showOrderConfirmation(orderNo, email, phone, total){
+  const subject = `Drip Cartel order ${orderNo}`;
+  const body = `Your Drip Cartel order has been placed.\nOrder number: ${orderNo}\nTotal: ${money(total)}\nKeep this number to track your order.`;
+  $('#orderSuccessNumber').textContent = orderNo;
+  $('#orderSuccessSummary').textContent = `Order total: ${money(total)}. Use this number to track your order.`;
+  $('#orderEmailLink').href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  $('#orderSmsLink').href = `sms:${encodeURIComponent(phone)}?body=${encodeURIComponent(body)}`;
+  openModal('orderSuccessModal');
+}
 $('#co-delivery').addEventListener('change', updateCheckoutFields);
 $('#co-payment').addEventListener('change', updateCheckoutFields);
 $('#checkoutForm').addEventListener('submit', async e => {
@@ -1074,9 +1164,9 @@ $('#checkoutForm').addEventListener('submit', async e => {
       closeModal('checkoutModal');
       renderCart();
       renderProfile();
-      toast(`Order ${result.order_no} placed. Use Track order to follow it.`);
       $('#tr-order').value = result.order_no;
       $('#tr-phone').value = $('#co-phone').value.replace(/\D/g, '').slice(-4);
+      showOrderConfirmation(result.order_no, orderPayload.contact.email, orderPayload.contact.phone, result.total_cents / 100);
       return;
     } catch (error) {
       toast(error && error.message ? error.message : 'We could not place that order.');
@@ -1095,8 +1185,8 @@ $('#checkoutForm').addEventListener('submit', async e => {
   u.orders.unshift(order); u.cart = []; state.promo = false;
   Object.assign(u, { name:$('#co-name').value.trim(), phone:order.phone, email:$('#co-email').value.trim(), address:order.address, city:order.city, province:$('#co-province').value.trim(), postal:$('#co-postal').value.trim() });
   saveUser(); closeModal('checkoutModal'); renderCart(); renderProfile();
-  toast(`Order ${id} placed. Use Track order to follow it.`);
   $('#tr-order').value = id; $('#tr-phone').value = order.phone.replace(/\D/g, '').slice(-4);
+  showOrderConfirmation(id, u.email, order.phone, t.total);
 });
 
 function renderTrackResult(order){
