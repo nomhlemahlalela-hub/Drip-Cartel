@@ -395,8 +395,7 @@ footer a:hover{color:var(--cyan)}
       <div class="cur" role="group" aria-label="Currency"><button data-cur="ZAR" class="on" aria-label="South African rand">R</button><button data-cur="USD" aria-label="US dollars">$</button></div>
       <button class="ico" id="wishBtn" aria-label="Saved items"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3 5 6.5 5c2 0 3.5 1.1 5.5 3 2-1.9 3.5-3 5.5-3C21 5 22.8 8.6 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg></button>
       <button class="ico" id="profBtn" aria-label="Sign in or open profile"></button>
-      <button class="ico" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6l2-8H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="badge-n" id="cartN" hidden>0</span></button>
-        <button class="ico" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6l2-8H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="cart-label">Cart</span><span class="badge-n" id="cartN" hidden>0</span></button>
+      <button class="ico" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6l2-8H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="cart-label">Cart</span><span class="badge-n" id="cartN" hidden>0</span></button>
       <button class="ico burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -680,6 +679,9 @@ footer a:hover{color:var(--cyan)}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="scripts/supabase-config.js"></script>
+<script src="scripts/dc-api.js"></script>
 <script>
 (() => {
 /* =====================================================================
@@ -687,7 +689,7 @@ footer a:hover{color:var(--cyan)}
    ===================================================================== */
 const IMG = {                          // put your photos in an "images" folder next to this file
   hero:  'PICTURES/drip/coverpage.jpeg',
-  drop:  'PICTURES/drip/new-drop.jpg',
+  drop:  'PICTURES/drip/tracksuit 900.jpeg',
   about: 'PICTURES/drip/about.jpg',
   look1: 'PICTURES/drip/lookbook1.jpeg', look2: 'PICTURES/drip/lookbook2.jpeg',
   look3: 'PICTURES/drip/lookbook3.jpeg', look4: 'PICTURES/drip/lookbook4.jpeg'
@@ -874,12 +876,31 @@ $('#signupForm').addEventListener('submit', async e => {
   if (state.step === 1){ if (validStep1()) setStep(2); return; }
   if (!validStep2()) return;
   const salt = newSalt(), email = $('#su-email').value.trim().toLowerCase();
-  users[email] = {
+  const profile = {
     name: $('#su-name').value.trim(), email, phone: $('#su-phone').value.trim(),
     username: $('#su-user').value.trim(), city: $('#su-city').value.trim(),
     size: $('input[name=su-size]:checked').value, address: $('#su-addr').value.trim(),
     salt, hash: await hash($('#su-pass').value, salt), created: Date.now(),
     cart: [], wish: [], orders: []
+  };
+  if (window.DC) {
+    try {
+      await window.DC.signUp({
+        email, password: $('#su-pass').value,
+        full_name: profile.name, username: profile.username, phone: profile.phone,
+        city: profile.city, size: profile.size, address: profile.address
+      });
+      users[email] = profile;
+      store.set('dc_users', users);
+      signedIn(profile, true);
+      return;
+    } catch (error) {
+      toast(error.message || 'Could not create your account.');
+      return;
+    }
+  }
+  users[email] = {
+    ...profile
   };
   store.set('dc_users', users);
   signedIn(users[email], true);
@@ -888,6 +909,28 @@ $('#backBtn').addEventListener('click', () => setStep(1));
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const em = $('#li-email'), pw = $('#li-pass');
+  if (window.DC) {
+    try {
+      await window.DC.signIn(em.value.trim(), pw.value);
+      const profile = await window.DC.me();
+      if (!profile) throw new Error('Could not load your profile.');
+      const email = profile.email || em.value.trim().toLowerCase();
+      const u = {
+        name: profile.full_name || profile.username || email,
+        email, username: profile.username || '', phone: profile.phone || '',
+        city: profile.city || '', province: profile.province || '',
+        size: profile.size || '', address: profile.address || '',
+        cart: users[email]?.cart || [], wish: users[email]?.wish || [], orders: users[email]?.orders || []
+      };
+      users[email] = u;
+      store.set('dc_users', users);
+      signedIn(u, false);
+      return;
+    } catch (error) {
+      fieldErr(pw, error.message || 'Email or password is incorrect.');
+      return;
+    }
+  }
   const u = users[em.value.trim().toLowerCase()];
   fieldErr(em, !EMAIL.test(em.value.trim()) ? 'Enter a valid email address.' : '');
   if (!EMAIL.test(em.value.trim())) return;
@@ -906,6 +949,7 @@ function signedIn(u, isNew){
   state.after = null; next();
 }
 function signOut(){
+  if (window.DC) window.DC.signOut().catch(() => {});
   state.user = null; store.set('dc_session', null); state.promo = false; state.filter = 'all';
   closeDrawers(); showView('home'); renderAll(); toast('You have signed out');
 }
@@ -1203,9 +1247,25 @@ function renderTrackResult(order){
     saveUser(); renderTrackResult(order); toast('Payment marked for review.');
   });
 }
-$('#trackForm').addEventListener('submit', e => {
+$('#trackForm').addEventListener('submit', async e => {
   e.preventDefault();
   const no = $('#tr-order').value.trim().toUpperCase(), phone = $('#tr-phone').value.replace(/\D/g, '').slice(-4);
+  if (window.DC) {
+    try {
+      const order = await window.DC.trackOrder(no, phone);
+      if (!order) throw new Error('Order not found');
+      $('#trackResult').innerHTML = `<div class="track-result">
+        <strong>${esc(order.order_no)} · ${esc(order.status.replaceAll('_',' '))}</strong>
+        <span>${new Date(order.created_at).toLocaleString('en-ZA')} · ${money(order.total_cents / 100)}</span>
+        <span>${order.delivery_method === 'collect' ? 'Collect from Cartel HQ' : `Delivery to ${esc(order.city || 'your address')}`}</span>
+        <div class="track-events">${(order.events || []).map(event => `<div><b>${esc(event.status)}</b> · ${esc(event.note || '')}<br><small>${new Date(event.created_at).toLocaleString('en-ZA')}</small></div>`).join('')}</div>
+      </div>`;
+      return;
+    } catch (error) {
+      $('#trackResult').innerHTML = `<div class="track-result"><strong>Order not found</strong><span>${esc(error.message || 'Check the order number and phone digits and try again.')}</span></div>`;
+      return;
+    }
+  }
   const order = Object.values(users).flatMap(user => user.orders || []).find(o => o.id === no && (o.phone || '').replace(/\D/g, '').slice(-4) === phone);
   if (!order) return $('#trackResult').innerHTML = '<div class="track-result"><strong>Order not found</strong><span>Check the order number and phone digits and try again.</span></div>';
   renderTrackResult(order);
@@ -1248,7 +1308,7 @@ $('#profBody').addEventListener('click', e => {
     if (order){ $('#tr-order').value = order.id; $('#tr-phone').value = ''; openTrack(); }
   }
 });
-$('#profBody').addEventListener('submit', e => {
+$('#profBody').addEventListener('submit', async e => {
   e.preventDefault();
   const n = $('#pf-name'), p = $('#pf-phone'), c = $('#pf-city'), a = $('#pf-addr');
   let ok = true;
@@ -1258,6 +1318,17 @@ $('#profBody').addEventListener('submit', e => {
   ok = fieldErr(a, a.value.trim().length < 6 ? 'Enter your delivery address.' : '') && ok;
   if (!ok) return;
   Object.assign(state.user, { name:n.value.trim(), phone:p.value.trim(), city:c.value.trim(), size:$('#pf-size').value, address:a.value.trim() });
+  if (window.DC) {
+    try {
+      await window.DC.updateProfile({
+        full_name: state.user.name, phone: state.user.phone, city: state.user.city,
+        size: state.user.size, address: state.user.address
+      });
+    } catch (error) {
+      toast(error.message || 'Could not save your profile.');
+      return;
+    }
+  }
   state.sel = {}; saveUser(); state.editing = false; renderAll(); toast('Profile updated');
 });
 
@@ -1291,7 +1362,7 @@ $('#wishBtn').addEventListener('click', () => go('shop', { filter:'saved' }));
 $('#burger').addEventListener('click', () => { const o = $('#mainNav').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape'){ if ($('#authModal').classList.contains('open')) closeModal('authModal'); closeDrawers(); closeMenu(); } });
 
-$('#contactForm').addEventListener('submit', e => {
+$('#contactForm').addEventListener('submit', async e => {
   e.preventDefault();
   const n = $('#ct-name'), m = $('#ct-email'), t = $('#ct-msg');
   let ok = true;
@@ -1299,6 +1370,14 @@ $('#contactForm').addEventListener('submit', e => {
   ok = fieldErr(m, !EMAIL.test(m.value.trim()) ? 'Enter a valid email address.' : '') && ok;
   ok = fieldErr(t, t.value.trim().length < 5 ? 'Write a short message.' : '') && ok;
   if (!ok) return;
+  if (window.DC) {
+    try {
+      await window.DC.sendMessage({ name:n.value.trim(), email:m.value.trim(), body:t.value.trim() });
+    } catch (error) {
+      toast(error.message || 'Message not sent. Try again.');
+      return;
+    }
+  }
   e.target.reset(); toast('Message sent. We will get back to you soon.');
 });
 

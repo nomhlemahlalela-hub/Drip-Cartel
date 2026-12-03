@@ -16,6 +16,12 @@ window.DC = (() => {
   const SUPABASE_URL = cfg.url;
   const SUPABASE_ANON_KEY = cfg.anonKey;
 
+  if (!window.supabase ||
+      SUPABASE_URL.includes('YOUR-PROJECT') ||
+      SUPABASE_ANON_KEY.includes('YOUR-ANON-KEY')) {
+    return null;
+  }
+
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   const fail = (e, fallback) => { throw new Error((e && e.message) || fallback); };
   const rands = c => 'R' + Math.round((c || 0) / 100).toLocaleString('en-ZA');

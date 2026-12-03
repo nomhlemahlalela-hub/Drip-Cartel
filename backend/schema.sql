@@ -352,6 +352,119 @@ end $$;
 -- ---------------------------------------------------------------------
 -- 6. RLS + SECURITY
 -- ---------------------------------------------------------------------
+
+-- Customer tracking by order number and the last 4 digits of the phone.
+create or replace function public.track_order(p_order_no text, p_phone4 text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  v_order public.orders%rowtype;
+begin
+  select * into v_order
+  from public.orders
+  where upper(order_no) = upper(trim(p_order_no))
+    and right(regexp_replace(phone, '[^0-9]', '', 'g'), 4) = right(regexp_replace(coalesce(p_phone4,''), '[^0-9]', '', 'g'), 4);
+
+  if v_order.id is null then
+    return null;
+  end if;
+
+  return jsonb_build_object(
+    'id', v_order.id,
+    'order_no', v_order.order_no,
+    'status', v_order.status,
+    'paid', v_order.paid,
+    'payment_method', v_order.payment_method,
+    'delivery_method', v_order.delivery_method,
+    'city', v_order.city,
+    'total_cents', v_order.total_cents,
+    'created_at', v_order.created_at,
+    'events', coalesce((
+      select jsonb_agg(jsonb_build_object(
+        'status', e.status,
+        'note', e.note,
+        'created_at', e.created_at
+      ) order by e.created_at)
+      from public.order_events e
+      where e.order_id = v_order.id
+    ), '[]'::jsonb)
+  );
+end $$;
+
+-- Customer may mark their own order for payment review.
+create or replace function public.claim_payment(p_order_no text)
+returns void language plpgsql security definer set search_path = public as $$
+declare
+  v_order public.orders%rowtype;
+begin
+  select * into v_order
+  from public.orders
+  where upper(order_no) = upper(trim(p_order_no));
+
+  if v_order.id is null then
+    raise exception 'Order not found';
+  end if;
+  if v_order.user_id is distinct from auth.uid() and not public.is_admin() then
+    raise exception 'You cannot update this order';
+  end if;
+  if v_order.status <> 'awaiting_payment' then
+    return;
+  end if;
+
+  update public.orders
+  set status = 'payment_review', updated_at = now()
+  where id = v_order.id;
+
+  insert into public.order_events (order_id, status, note)
+  values (v_order.id, 'payment_review', 'Customer reported payment');
+end $$;
+
+-- Admin-only order status changes, including stock restoration on cancellation.
+create or replace function public.set_order_status(
+  p_order_no text,
+  p_status text,
+  p_note text default null,
+  p_tracking text default null
+)
+returns void language plpgsql security definer set search_path = public as $$
+declare
+  v_order public.orders%rowtype;
+begin
+  if not public.is_admin() then
+    raise exception 'Admin access required';
+  end if;
+  if p_status not in ('awaiting_payment','payment_review','paid','packed','shipped','delivered','cancelled') then
+    raise exception 'Unknown order status';
+  end if;
+
+  select * into v_order
+  from public.orders
+  where upper(order_no) = upper(trim(p_order_no));
+
+  if v_order.id is null then
+    raise exception 'Order not found';
+  end if;
+
+  if p_status = 'cancelled' and v_order.status <> 'cancelled' then
+    update public.product_variants pv
+    set stock = pv.stock + oi.qty
+    from public.order_items oi
+    where oi.order_id = v_order.id
+      and pv.product_id = oi.product_id
+      and pv.size = oi.size;
+  end if;
+
+  update public.orders
+  set status = p_status,
+      tracking_no = nullif(p_tracking, ''),
+      paid = case when p_status = 'paid' then true else paid end,
+      paid_at = case when p_status = 'paid' then coalesce(paid_at, now()) else paid_at end,
+      updated_at = now()
+  where id = v_order.id;
+
+  insert into public.order_events (order_id, status, note)
+  values (v_order.id, p_status, coalesce(nullif(p_note,''), 'Status updated'));
+end $$;
+
 alter table public.profiles enable row level security;
 alter table public.products enable row level security;
 alter table public.product_variants enable row level security;
@@ -467,8 +580,36 @@ for insert with check (
 -- ---------------------------------------------------------------------
 -- 7. STORAGE BUCKETS (optional but recommended)
 -- ---------------------------------------------------------------------
--- create bucket proofs with private permissions;
--- create bucket products with public permissions;
+insert into storage.buckets (id, name, public)
+values ('proofs', 'proofs', false), ('products', 'products', true)
+on conflict (id) do update set public = excluded.public;
+
+create policy if not exists "Anyone can read public product images"
+on storage.objects for select
+using (bucket_id = 'products');
+
+create policy if not exists "Admins can upload public product images"
+on storage.objects for insert
+with check (bucket_id = 'products' and public.is_admin());
+
+create policy if not exists "Admins can update public product images"
+on storage.objects for update
+using (bucket_id = 'products' and public.is_admin())
+with check (bucket_id = 'products' and public.is_admin());
+
+create policy if not exists "Proof owners can upload private files"
+on storage.objects for insert
+with check (
+  bucket_id = 'proofs'
+  and (storage.foldername(name))[1] = auth.uid()::text
+);
+
+create policy if not exists "Proof owners and admins can read private files"
+on storage.objects for select
+using (
+  bucket_id = 'proofs'
+  and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin())
+);
 
 -- ---------------------------------------------------------------------
 -- 8. HELPER: keep first order discount only
