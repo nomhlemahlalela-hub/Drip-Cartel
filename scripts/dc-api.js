@@ -63,6 +63,18 @@ window.DC = (() => {
 
   /* ---------------- catalogue ---------------- */
   // returns products shaped exactly like the PRODUCTS array the site already uses
+  const LOCAL_PRODUCT_IMAGES = {
+    beanie: 'PICTURES/drip/bean pink.jpeg',
+    jacket: 'PICTURES/zip jacket.jpeg',
+    pants: 'PICTURES/drip/tracksuit 900.jpeg',
+    denimjkt: 'crop top .jpeg',
+    cargo: 'PICTURES/cargo pants and t shirt.jpeg',
+    denimset: 'PICTURES/2 piece.jpeg',
+    tee: 'PICTURES/drip/tshirt 300.jpeg',
+    cap: 'PICTURES/cap.jpeg',
+    bag: 'PICTURES/drip/tshirt back view.jpeg'
+  };
+
   async function products() {
     const { data, error } = await sb.from('products')
       .select('*, product_variants(size, stock)')
@@ -76,7 +88,11 @@ window.DC = (() => {
         sizes: v.map(x => x.size),
         out: v.filter(x => x.stock <= 0).map(x => x.size),
         stock: Object.fromEntries(v.map(x => [x.size, x.stock])),
-        img: p.image_path ? imageUrl(p.image_path) : 'images/' + p.id + '.jpg'
+        img: p.image_path ? imageUrl(p.image_path) : (LOCAL_PRODUCT_IMAGES[p.id] || 'PICTURES/drip/coverpage.jpeg'),
+        img2: p.id === 'jacket' ? 'PICTURES/zip jacket backview.jpeg'
+          : p.id === 'tee' ? 'PICTURES/tshirt back view.jpeg'
+          : p.id === 'denimset' ? 'PICTURES/cargo pants and t shirt.jpeg'
+          : undefined
       };
     });
   }
