@@ -96,7 +96,7 @@ window.DC = (() => {
       };
     });
   }
-  const SIZE_ORDER = ['One size', 'S', 'M', 'L', 'XL', 'XXL'];
+  const SIZE_ORDER = ['One size', 'S', 'M', 'L', 'XL'];
   const sizeRank = s => { const i = SIZE_ORDER.indexOf(s); return i < 0 ? 99 : i; };
   const imageUrl = path => sb.storage.from('products').getPublicUrl(path).data.publicUrl;
 

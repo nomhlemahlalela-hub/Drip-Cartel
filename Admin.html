@@ -385,7 +385,7 @@ function renderProducts() {
     </tr>`).join('')}</tbody></table>
     <p class="muted" style="margin-top:12px">Stock drops automatically when an order is placed, and comes back if you cancel one.</p>`;
 }
-const ORDER_SIZES = ['One size','S','M','L','XL','XXL'];
+const ORDER_SIZES = ['One size','S','M','L','XL'];
 const sizeSort = (a, b) => ORDER_SIZES.indexOf(a.size) - ORDER_SIZES.indexOf(b.size);
 
 document.addEventListener('click', async e => {

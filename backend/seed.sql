@@ -18,11 +18,11 @@ on conflict (id) do update set
   price_cents = excluded.price_cents, tag = excluded.tag, is_limited = excluded.is_limited,
   sort_order = excluded.sort_order;
 
--- clothing sizes (XXL starts sold out, as on the current site)
+-- clothing sizes
 insert into public.product_variants (product_id, size, stock)
-select p.id, s.size, case when s.size = 'XXL' then 0 else 12 end
+select p.id, s.size, 12
 from public.products p
-cross join (values ('S'),('M'),('L'),('XL'),('XXL')) as s(size)
+cross join (values ('S'),('M'),('L'),('XL')) as s(size)
 where p.category in ('tops','bottoms','sets')
 on conflict (product_id, size) do nothing;
 

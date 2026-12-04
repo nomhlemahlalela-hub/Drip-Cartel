@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DRIP CARTEL – It's More Than Just a Brand</title>
+<title>Drip Cartel – It's not just a brand,it's a lifestyle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -146,13 +146,14 @@ nav.main a:hover,nav.main a.active{color:var(--cyan);border-color:var(--cyan)}
 .statement h2 span{display:block;font-family:var(--tech);font-weight:500;letter-spacing:.14em;font-size:.86em;color:transparent;-webkit-text-stroke:1.5px var(--cyan)}
 .statement hr{width:80px;border:0;height:2px;background:var(--cyan);margin:0 auto}
 
-/* ---------- news ---------- */
-.news{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 clamp(16px,2vw,28px)}
-.news article{background:var(--bg2);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s}
-.news article:hover{border-color:var(--cyan)}
-.news .k{font-family:var(--tech);font-size:.58rem;letter-spacing:.3em;color:var(--cyan)}
-.news h3{font-family:var(--body);font-size:1.7rem;line-height:1.05;letter-spacing:.02em}
-.news p{color:var(--muted)}
+/* ---------- styled gallery ---------- */
+.styled-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 clamp(16px,2vw,28px)}
+.styled-gallery figure{position:relative;margin:0;aspect-ratio:3/4;overflow:hidden;background:var(--bg2)}
+.styled-gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.styled-gallery figure:hover img{transform:scale(1.04)}
+.styled-cart{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:10px 12px;background:var(--cyan);color:#03121c;font-family:var(--tech);font-weight:700;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;transition:transform .2s,background .2s}
+.styled-cart:hover{background:#fff;transform:translateY(-2px)}
+.styled-cart svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- about ---------- */
 .about{display:grid;grid-template-columns:.95fr 1.4fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--bg),#050e16)}
@@ -175,6 +176,8 @@ nav.main a:hover,nav.main a.active{color:var(--cyan);border-color:var(--cyan)}
 .contact h2 span{color:var(--cyan)}
 .contact p{color:var(--muted);max-width:420px}
 .contact .info{margin-top:22px;display:grid;gap:8px;font-family:var(--tech);font-size:.7rem;letter-spacing:.16em;color:#b9cad8}
+.contact .info a{color:inherit;transition:color .2s}
+.contact .info a:hover{color:var(--cyan)}
 footer{border-top:1px solid var(--line);padding:34px clamp(16px,2vw,28px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;color:var(--muted);font-family:var(--tech);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}
 footer a:hover{color:var(--cyan)}
@@ -343,12 +346,15 @@ footer a:hover{color:var(--cyan)}
   nav.main a{padding:16px 0;border-bottom:1px solid var(--line)}
   .burger{display:grid}
   .cur{display:none}
-  .ed-body,.about,.contact{grid-template-columns:1fr}
+  .ed-body{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:500px}
+  .about{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .contact{grid-template-columns:1fr}
   .ed-img{min-height:460px}
-  .ed-img::after{background:linear-gradient(180deg,transparent 60%,var(--cream) 100%)}
+  .ed-img::after{background:linear-gradient(90deg,transparent 55%,var(--cream) 100%)}
   .look{grid-template-columns:repeat(2,1fr)}
-  .news{grid-template-columns:1fr}
-  .about .pic{min-height:380px}
+  .styled-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about .pic{min-height:480px}
+  .about .txt{padding:clamp(24px,4vw,48px) clamp(16px,3vw,40px)}
   .modal-card{grid-template-columns:1fr}
   .auth-side{display:none}
 }
@@ -362,6 +368,31 @@ footer a:hover{color:var(--cyan)}
   .find select{flex:1}
   .ctrl{position:static}
   .vals{grid-template-columns:1fr}
+  .ed-body{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:480px}
+  .ed-img{min-height:480px}
+  .ed-list{padding:10px 8px}
+  .ed-item{padding:16px 0}
+  .ed-item .k{font-size:.43rem;letter-spacing:.14em}
+  .ed-item h3{font-size:1.05rem;margin:6px 0}
+  .ed-item p,.ed-item .color-note{display:none}
+  .ed-buy{flex-direction:column;align-items:flex-start;gap:8px;margin-top:8px}
+  .big{font-size:1.25rem;gap:3px}
+  .big i{font-size:.48rem}
+  .big u{font-size:.55rem}
+  .ed-buy .btn-sm{font-size:.52rem;padding:8px 10px}
+  .about{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .about .pic{min-height:520px}
+  .about .txt{padding:24px 12px}
+  .about .eyebrow{font-size:.52rem;letter-spacing:.2em}
+  .about h2{font-size:clamp(1.4rem,5.5vw,1.8rem);margin:8px 0 12px}
+  .about .rule{margin-bottom:14px}
+  .about .sub{font-size:.58rem;letter-spacing:.12em;margin-bottom:12px}
+  .about p.copy{font-size:.78rem;line-height:1.5}
+  .about .vals{grid-template-columns:1fr;gap:10px;margin:16px 0 20px}
+  .about .vals div{border-left-width:2px;padding-left:9px}
+  .about .vals b{font-size:.75rem;letter-spacing:.08em}
+  .about .vals small{font-size:.48rem;letter-spacing:.08em}
+  .about .btn{padding:10px 12px;font-size:.58rem;letter-spacing:.1em}
   .grid{grid-template-columns:1fr 1fr;gap:10px}
   .card h3{font-size:1.3rem}
   .card .price{font-size:1.4rem}
@@ -374,8 +405,6 @@ footer a:hover{color:var(--cyan)}
 </head>
 <body>
 
-<div class="ann"><span>New drop incoming – limited stock</span><span>Free shipping over R800</span><span>Use code DRIP10 for 10% off your first order</span></div>
-
 <header class="top">
   <div class="top-in">
     <a class="logo" href="#" data-go="home" aria-label="Drip Cartel home">
@@ -387,7 +416,7 @@ footer a:hover{color:var(--cyan)}
       <a href="#" data-go="shop">Shop</a>
       <a href="#" id="trackLink">Track order</a>
       <a href="#" data-go="lookbook">Lookbook</a>
-      <a href="#" data-go="news">News</a>
+      <a href="#" data-go="styled">Styled by</a>
       <a href="#" data-go="about">About</a>
       <a href="#" data-go="contact">Contact</a>
     </nav>
@@ -444,7 +473,7 @@ footer a:hover{color:var(--cyan)}
     </div>
     <div class="strip">
       <span>Limited stock · while supplies last</span>
-      <span class="szs">Sizes: <span>S</span><span>M</span><span>L</span><span>XL</span><span class="x">XXL</span></span>
+      <span class="szs">Sizes: <span>S</span><span>M</span><span>L</span><span>XL</span></span>
       <b>dripcartel.co.za</b>
     </div>
   </section>
@@ -461,16 +490,29 @@ footer a:hover{color:var(--cyan)}
 
   <section class="statement">
     <div class="k">Drip Cartel · SS25</div>
-    <h2>IT'S MORE THAN <span>JUST A BRAND</span> IT'S A LIFESTYLE.</h2>
+    <h2>IT'S NOT <span>JUST A BRAND</span> IT'S A LIFESTYLE.</h2>
     <hr>
   </section>
 
-  <section class="sec" id="news">
-    <div class="sec-head"><h2>CARTEL <span>NEWS</span></h2></div>
-    <div class="news">
-      <article><span class="k">SS25 DROP</span><h3>The SS25 collection is live</h3><p>Tracksuits, denim, headwear and bags. Everything from the new drop is in the shop for members.</p></article>
-      <article><span class="k">LIMITED</span><h3>Denim set: jacket and cargo pants</h3><p>The full denim fit at R1000. Save R100 against buying the pieces separately.</p></article>
-      <article><span class="k">MEMBERS</span><h3>Join the Cartel</h3><p>Create a profile to save your size, keep a wishlist and check out faster.</p></article>
+  <section class="sec" id="styled">
+    <div class="sec-head"><h2>STYLED BY <span>DRIP CARTEL</span></h2></div>
+    <div class="styled-gallery">
+      <figure>
+        <img src="PICTURES/drip/WhatsApp Image 2026-04-30 at 15.36.10 (15).jpeg" alt="Two models wearing Drip Cartel tracksuits" loading="lazy" decoding="async">
+        <button class="styled-cart" type="button" data-shop="all" aria-label="Browse the shop for this look"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6l2-8H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span>Shop this look</span></button>
+      </figure>
+      <figure>
+        <img src="PICTURES/drip/WhatsApp Image 2026-04-30 at 15.36.10 (3).jpeg" alt="Model wearing a red Drip Cartel outfit" loading="lazy" decoding="async">
+        <button class="styled-cart" type="button" data-shop="all" aria-label="Browse the shop for this look"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6l2-8H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span>Shop this look</span></button>
+      </figure>
+      <figure>
+        <img src="PICTURES/drip/WhatsApp Image 2026-04-30 at 15.36.10 (5).jpeg" alt="Model wearing a brown Drip Cartel tracksuit" loading="lazy" decoding="async">
+        <button class="styled-cart" type="button" data-shop="all" aria-label="Browse the shop for this look"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6l2-8H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span>Shop this look</span></button>
+      </figure>
+      <figure>
+        <img src="PICTURES/drip/WhatsApp Image 2026-05-21 at 14.56.05.jpeg" alt="Model wearing a black Drip Cartel tracksuit" loading="lazy" decoding="async">
+        <button class="styled-cart" type="button" data-shop="all" aria-label="Browse the shop for this look"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6l2-8H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span>Shop this look</span></button>
+      </figure>
     </div>
   </section>
 
@@ -478,7 +520,7 @@ footer a:hover{color:var(--cyan)}
     <div class="pic ph" data-img="about" role="img" aria-label="Drip Cartel founder in black tracksuit"></div>
     <div class="txt">
       <div class="eyebrow">Our story</div>
-      <h2>WE ARE <span>CARTEL</span></h2>
+      <h2>We are <span>The cartel</span></h2>
       <div class="rule"></div>
       <div class="sub">Born in the streets. Built for the elite.</div>
       <p class="copy">DRIP CARTEL isn't just clothing — it's a movement. Born from the raw energy of street culture, we fuse underground aesthetics with high-end craftsmanship to create pieces that command respect. Every stitch, every drop, every design carries a message: you don't just wear DRIP CARTEL. You become it.</p>
@@ -496,7 +538,13 @@ footer a:hover{color:var(--cyan)}
     <div>
       <h2>GET IN <span>TOUCH</span></h2>
       <p>Questions about sizing, an order or a collab? Send a message and the Cartel will get back to you.</p>
-      <div class="info"><span>hello@dripcartel.co.za</span><span>dripcartel.co.za</span><span>South Africa</span></div>
+      <div class="info">
+        <a href="mailto:hello@dripcartel.co.za">Email: hello@dripcartel.co.za</a>
+        <a href="tel:+27721922083">Phone: 072 192 2083</a>
+        <a href="https://www.instagram.com/drip_cartel.inc/" target="_blank" rel="noopener noreferrer">Instagram: @drip_cartel.inc</a>
+        <span>TikTok: Coming soon</span>
+        <span>South Africa</span>
+      </div>
     </div>
     <form id="contactForm" novalidate>
       <div class="row2">
@@ -509,7 +557,7 @@ footer a:hover{color:var(--cyan)}
   </section>
 </main>
 
-<!-- ===================== SHOP (after sign in) ===================== -->
+<!-- ===================== SHOP ===================== -->
 <main id="shopView" hidden>
   <div class="shop-hero">
     <div>
@@ -546,7 +594,7 @@ footer a:hover{color:var(--cyan)}
     <div class="auth-side ph0" data-img="hero">
       <div class="drip" style="font-family:var(--display);font-weight:900">DRIP</div>
       <div class="cartel">CARTEL</div>
-      <ul><li>Members-only shop</li><li>Save your size and delivery details</li><li>Wishlist and order history</li></ul>
+      <ul><li>Secure checkout with your account</li><li>Save your size and delivery details</li><li>Wishlist and order history</li></ul>
     </div>
     <div class="auth-main">
       <div class="tabs" role="tablist">
@@ -558,7 +606,7 @@ footer a:hover{color:var(--cyan)}
         <div class="steps"><span class="on" data-s="1">1 · Your details</span><span data-s="2">2 · Your profile</span></div>
         <div id="step1">
           <h3 id="authTitle">Join the Cartel</h3>
-          <p class="hint">Create an account to enter the shop.</p>
+          <p class="hint">Create an account to check out and save your profile.</p>
           <div class="f"><label for="su-name">Full name</label><input id="su-name" autocomplete="name"><span class="err"></span></div>
           <div class="row2">
             <div class="f"><label for="su-email">Email</label><input id="su-email" type="email" autocomplete="email"><span class="err"></span></div>
@@ -583,7 +631,6 @@ footer a:hover{color:var(--cyan)}
               <label class="chip"><input type="radio" name="su-size" value="M"><span>M</span></label>
               <label class="chip"><input type="radio" name="su-size" value="L"><span>L</span></label>
               <label class="chip"><input type="radio" name="su-size" value="XL"><span>XL</span></label>
-              <label class="chip"><input type="radio" name="su-size" value="XXL"><span>XXL</span></label>
             </div><span class="err"></span></div>
           <div class="f"><label for="su-addr">Delivery address</label><textarea id="su-addr" autocomplete="street-address"></textarea><span class="err"></span></div>
           <div class="f"><label class="check"><input type="checkbox" id="su-terms"><span>I agree to the terms and to receive order updates from Drip Cartel.</span></label><span class="err"></span></div>
@@ -593,7 +640,7 @@ footer a:hover{color:var(--cyan)}
 
       <form id="loginForm" novalidate hidden>
         <h3>Welcome back</h3>
-        <p class="hint">Sign in to enter the shop.</p>
+        <p class="hint">Sign in to continue to checkout.</p>
         <div class="f"><label for="li-email">Email</label><input id="li-email" type="email" autocomplete="email"><span class="err"></span></div>
         <div class="f"><label for="li-pass">Password</label><input id="li-pass" type="password" autocomplete="current-password"><span class="err"></span></div>
         <div class="form-actions"><button class="btn fill" type="submit">Sign in ›</button></div>
@@ -702,17 +749,17 @@ const FREE_SHIP = 800, SHIP_FEE = 80;  // free shipping over R800, otherwise fla
 const FALLBACK_PRODUCTS = [
   { id:'beanie',  name:'DC Beanie',            cat:'headwear',    price:100,   sizes:['One size'], tag:'',        img:'PICTURES/drip/bean pink.jpeg',
     desc:'Black ribbed knit · embroidered DRIP CARTEL logo · one size fits all' },
-  { id:'jacket',  name:'DC zip Jacket',  cat:'tops',        price:500,  sizes:['S','M','L','XL','XXL'], out:['XXL'], tag:'New', img:'PICTURES/zip jacket.jpeg', img2:'PICTURES/zip jacket backview.jpeg',
+  { id:'jacket',  name:'DC zip Jacket',  cat:'tops',        price:500,  sizes:['S','M','L','XL'], out:[], tag:'New', img:'PICTURES/zip jacket.jpeg', img2:'PICTURES/zip jacket backview.jpeg',
     desc:'Black quarter-zip · white contrast piping · DRIP CARTEL chest logo' },
-  { id:'pants',   name:'DC Tracksuit Full',   cat:'bottoms',     price:900,  sizes:['S','M','L','XL','XXL'], out:['XXL'], tag:'New', img:'PICTURES/drip/tracksuit 900.jpeg',
+  { id:'pants',   name:'DC Tracksuit Full',   cat:'bottoms',     price:900,  sizes:['S','M','L','XL'], out:[], tag:'New', img:'PICTURES/drip/tracksuit 900.jpeg',
     desc:'Wide-leg track pants · white piping detail · DC signature leg logo' },
-  { id:'denimjkt',name:'DC Crop-Top Jacket',      cat:'tops',        price:550,  sizes:['S','M','L','XL','XXL'], out:['XXL'], tag:'', img:'crop top .jpeg',
+  { id:'denimjkt',name:'DC Crop-Top Jacket',      cat:'tops',        price:550,  sizes:['S','M','L','XL'], out:[], tag:'', img:'crop top .jpeg',
     desc:'Washed denim jacket · DRIP CARTEL back embroidery' },
-  { id:'cargo',   name:'DC Cargo Pants',       cat:'bottoms',     price:550,  sizes:['S','M','L','XL','XXL'], out:['XXL'], tag:'', img:'PICTURES/cargo pants and t shirt.jpeg',
+  { id:'cargo',   name:'DC Cargo Pants',       cat:'bottoms',     price:550,  sizes:['S','M','L','XL'], out:[], tag:'', img:'PICTURES/cargo pants and t shirt.jpeg',
     desc:'Relaxed cargo fit · utility pockets · DC logo tab' },
-  { id:'denimset',name:'DC Set: Crop-Top Shirt + Pants', cat:'sets', price:1000, sizes:['S','M','L','XL','XXL'], out:['XXL'], tag:'Save R100', limited:true, img:'PICTURES/2 piece.jpeg', img2:'PICTURES/cargo pants and t shirt.jpeg',
+  { id:'denimset',name:'DC Set: Crop-Top Shirt + Pants', cat:'sets', price:1000, sizes:['S','M','L','XL'], out:[], tag:'Save R100', limited:true, img:'PICTURES/2 piece.jpeg', img2:'PICTURES/cargo pants and t shirt.jpeg',
     desc:'His full denim fit · save R100 against buying separately' },
-  { id:'tee',     name:'DC Logo Tee',          cat:'tops',        price:250,  sizes:['S','M','L','XL','XXL'], tag:'', img:'PICTURES/drip/tshirt 300.jpeg', img2:'PICTURES/tshirt back view.jpeg',
+  { id:'tee',     name:'DC Logo Tee',          cat:'tops',        price:250,  sizes:['S','M','L','XL'], tag:'', img:'PICTURES/drip/tshirt 300.jpeg', img2:'PICTURES/tshirt back view.jpeg',
     desc:'Heavyweight cotton tee · DRIP CARTEL chest print' },
   { id:'cap',     name:'DC Cap',               cat:'headwear',    price:120,  sizes:['One size'], tag:'', img:'PICTURES/cap.jpeg',
     desc:'Structured six-panel cap · embroidered DC monogram · adjustable strap' },
@@ -738,9 +785,12 @@ const store = {
 };
 let users = store.get('dc_users', {});
 let productReviews = store.get('dc_reviews', {});
+let guestCart = store.get('dc_guest_cart', []);
 const state = { user:null, cur:store.get('dc_cur','ZAR'), filter:'all', sort:'featured', q:'', sel:{}, promo:false, after:null, step:1, editing:false };
 { const s = store.get('dc_session', null); if (s && users[s]) state.user = users[s]; }
 const saveUser = () => { if (state.user){ users[state.user.email] = state.user; store.set('dc_users', users); } };
+const cartItems = () => state.user ? state.user.cart : guestCart;
+const saveCart = () => state.user ? saveUser() : store.set('dc_guest_cart', guestCart);
 
 async function loadCatalog() {
   const api = window.DC;
@@ -803,7 +853,8 @@ function requireAuth(fn){
 function go(t, opts = {}){
   closeMenu(); closeDrawers();
   if (t === 'shop'){
-    requireAuth(() => { if (opts.filter) state.filter = opts.filter; showView('shop'); });
+    if (opts.filter) state.filter = opts.filter;
+    showView('shop');
     return;
   }
   showView('home');
@@ -939,7 +990,15 @@ $('#loginForm').addEventListener('submit', async e => {
   signedIn(u, false);
 });
 function signedIn(u, isNew){
+  u.cart = u.cart || [];
+  guestCart.forEach(item => {
+    const existing = u.cart.find(cartItem => cartItem.id === item.id && cartItem.size === item.size);
+    existing ? existing.qty += item.qty : u.cart.push(item);
+  });
+  guestCart = [];
+  store.set('dc_guest_cart', guestCart);
   state.user = u; store.set('dc_session', u.email);
+  saveUser();
   closeModal('authModal');
   $('#signupForm').reset(); $('#loginForm').reset();
   $$('.f.bad').forEach(f => f.classList.remove('bad')); $$('.f .err').forEach(e => e.textContent = '');
@@ -972,7 +1031,7 @@ $('#edList').addEventListener('focusin', e => { const it = e.target.closest('.ed
 /* ---------- shop ---------- */
 function visible(){
   const u = state.user;
-  let l = PRODUCTS.filter(p => state.filter === 'saved' ? u.wish.includes(p.id) : state.filter === 'limited' ? !!p.limited : state.filter === 'all' || p.cat === state.filter);
+  let l = PRODUCTS.filter(p => state.filter === 'saved' ? !!u && u.wish.includes(p.id) : state.filter === 'limited' ? !!p.limited : state.filter === 'all' || p.cat === state.filter);
   if (state.q) l = l.filter(p => (p.name + ' ' + p.desc + ' ' + p.cat).toLowerCase().includes(state.q));
   if (state.sort === 'asc') l = [...l].sort((a,b) => a.price - b.price);
   if (state.sort === 'desc') l = [...l].sort((a,b) => b.price - a.price);
@@ -980,7 +1039,7 @@ function visible(){
   return l;
 }
 function cardHTML(p){
-  const saved = state.user.wish.includes(p.id);
+  const saved = !!state.user && state.user.wish.includes(p.id);
   const sel = state.sel[p.id] || (state.sel[p.id] = defaultSize(p));
   const reviews = productReviews[p.id] || [];
   const avgRating = reviews.length ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length : 0;
@@ -1015,9 +1074,8 @@ function cardHTML(p){
   </article>`;
 }
 function renderShop(){
-  if (!state.user) return;
-  const first = state.user.name.split(' ')[0];
-  $('#shopWelcome').innerHTML = `Welcome, <b>${esc(first)}</b>. Every Drip Cartel piece, priced in ${state.cur === 'ZAR' ? 'South African rand' : 'US dollars'}.`;
+  const first = state.user && state.user.name.split(' ')[0];
+  $('#shopWelcome').innerHTML = `${first ? `Welcome, <b>${esc(first)}</b>. ` : ''}Browse the Drip Cartel catalogue, priced in ${state.cur === 'ZAR' ? 'South African rand' : 'US dollars'}.`;
   $('#filters').innerHTML = CATS.map(([k, l]) => `<button data-f="${k}" class="${state.filter === k ? 'on' : ''}" aria-pressed="${state.filter === k}">${l}</button>`).join('');
   const l = visible();
   $('#count').textContent = `${l.length} of ${PRODUCTS.length} products`;
@@ -1052,15 +1110,21 @@ $('#grid').addEventListener('submit', e => {
   const text = form.elements.text.value.trim();
   if (!text) return;
   const id = form.dataset.reviewForm;
-  productReviews[id] = productReviews[id] || [];
-  productReviews[id].unshift({ name:state.user.name, rating:Number(form.elements.rating.value), text, date:Date.now() });
-  store.set('dc_reviews', productReviews);
-  renderShop();
-  const reviewDetails = $(`[data-id="${id}"] .reviews`);
-  if (reviewDetails) reviewDetails.open = true;
-  toast('Review posted');
+  const rating = Number(form.elements.rating.value);
+  const postReview = () => {
+    productReviews[id] = productReviews[id] || [];
+    productReviews[id].unshift({ name:state.user.name, rating, text, date:Date.now() });
+    store.set('dc_reviews', productReviews);
+    renderShop();
+    const reviewDetails = $(`[data-id="${id}"] .reviews`);
+    if (reviewDetails) reviewDetails.open = true;
+    toast('Review posted');
+  };
+  if (!state.user) return requireAuth(postReview);
+  postReview();
 });
 function toggleWish(id){
+  if (!state.user) return requireAuth(() => toggleWish(id));
   const w = state.user.wish, i = w.indexOf(id);
   i > -1 ? w.splice(i, 1) : w.push(id);
   saveUser(); if (!$('#shopView').hidden) renderShop();
@@ -1069,19 +1133,19 @@ function toggleWish(id){
 
 /* ---------- cart ---------- */
 function addToCart(id, size){
-  const c = state.user.cart, l = c.find(x => x.id === id && x.size === size);
+  const c = cartItems(), l = c.find(x => x.id === id && x.size === size);
   l ? l.qty++ : c.push({ id, size, qty:1 });
-  saveUser(); renderCart(); toast(`${byId(id).name} (${size}) added to cart`);
+  saveCart(); renderCart(); toast(`${byId(id).name} (${size}) added to cart`);
 }
 function totals(){
-  const c = state.user ? state.user.cart : [];
+  const c = cartItems();
   const sub = c.reduce((s, l) => s + byId(l.id).price * l.qty, 0);
   const disc = state.promo ? Math.round(sub * 0.1) : 0;
   const ship = !sub ? 0 : (sub - disc >= FREE_SHIP ? 0 : SHIP_FEE);
   return { sub, disc, ship, total: sub - disc + ship };
 }
 function renderCart(){
-  const c = state.user ? state.user.cart : [];
+  const c = cartItems();
   const n = c.reduce((s, l) => s + l.qty, 0);
   $('#cartN').textContent = n; $('#cartN').hidden = !n;
   const body = $('#cartBody'), foot = $('#cartFoot');
@@ -1110,17 +1174,17 @@ function renderCart(){
     <button class="btn fill full" id="checkoutBtn">Continue to checkout</button>`;
 }
 $('#cartBody').addEventListener('click', e => {
-  const q = e.target.closest('[data-q]'), r = e.target.closest('[data-rm]'), c = state.user.cart;
+  const q = e.target.closest('[data-q]'), r = e.target.closest('[data-rm]'), c = cartItems();
   if (q){ const l = c[+q.dataset.q]; l.qty += +q.dataset.d; if (l.qty < 1) c.splice(+q.dataset.q, 1); }
   else if (r) c.splice(+r.dataset.rm, 1); else return;
-  saveUser(); renderCart();
+  saveCart(); renderCart();
 });
 $('#cartFoot').addEventListener('click', e => {
   if (e.target.id === 'promoBtn'){
     if (state.promo){ state.promo = false; return renderCart(); }
     const v = $('#promoIn').value.trim().toUpperCase();
     if (v !== 'DRIP10') return toast('That code is not valid');
-    if (state.user.orders.length) return toast('DRIP10 is for first orders only');
+    if (state.user && state.user.orders.length) return toast('DRIP10 is for first orders only');
     state.promo = true; renderCart(); toast('DRIP10 applied: 10% off');
   }
   if (e.target.id === 'checkoutBtn'){
@@ -1129,6 +1193,7 @@ $('#cartFoot').addEventListener('click', e => {
 });
 
 function openCheckout(){
+  if (!state.user) return requireAuth(openCheckout);
   const u = state.user;
   $('#co-name').value = u.name || '';
   $('#co-phone').value = u.phone || '';
@@ -1293,7 +1358,7 @@ function renderProfile(){
       <div class="f"><label for="pf-name">Full name</label><input id="pf-name" value="${esc(u.name)}"><span class="err"></span></div>
       <div class="f"><label for="pf-phone">Phone</label><input id="pf-phone" value="${esc(u.phone)}"><span class="err"></span></div>
       <div class="f"><label for="pf-city">City</label><input id="pf-city" value="${esc(u.city)}"><span class="err"></span></div>
-      <div class="f"><label for="pf-size">Usual size</label><select id="pf-size">${['S','M','L','XL','XXL'].map(s => `<option${s === u.size ? ' selected' : ''}>${s}</option>`).join('')}</select><span class="err"></span></div>
+      <div class="f"><label for="pf-size">Usual size</label><select id="pf-size">${['S','M','L','XL'].map(s => `<option${s === u.size ? ' selected' : ''}>${s}</option>`).join('')}</select><span class="err"></span></div>
       <div class="f"><label for="pf-addr">Delivery address</label><textarea id="pf-addr">${esc(u.address)}</textarea><span class="err"></span></div>
       <div class="form-actions"><button class="btn line" type="button" id="cancelEdit">Cancel</button><button class="btn fill" type="submit">Save changes</button></div></form>`;
   }
@@ -1348,14 +1413,14 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-shop]');
   if (s){ e.preventDefault(); return go('shop', { filter:s.dataset.shop }); }
   const a = e.target.closest('[data-add]');
-  if (a){ const id = a.dataset.add; return requireAuth(() => addToCart(id, state.sel[id] || defaultSize(byId(id)))); }
+  if (a){ const id = a.dataset.add; return addToCart(id, state.sel[id] || defaultSize(byId(id))); }
   const cur = e.target.closest('[data-cur]');
   if (cur){ state.cur = cur.dataset.cur; store.set('dc_cur', state.cur); return renderAll(); }
   if (e.target.closest('[data-close]')){ const m = e.target.closest('.modal'); return m ? closeModal(m.id) : closeDrawers(); }
   if (e.target === $('#authModal')) closeModal('authModal');
 });
 $('#scrim').addEventListener('click', closeDrawers);
-$('#cartBtn').addEventListener('click', () => requireAuth(() => { renderCart(); openDrawer('cartDrawer'); }));
+$('#cartBtn').addEventListener('click', () => { renderCart(); openDrawer('cartDrawer'); });
 $('#profBtn').addEventListener('click', () => requireAuth(() => { state.editing = false; renderProfile(); openDrawer('profDrawer'); }));
 $('#trackLink').addEventListener('click', e => { e.preventDefault(); openTrack(); });
 $('#wishBtn').addEventListener('click', () => go('shop', { filter:'saved' }));
