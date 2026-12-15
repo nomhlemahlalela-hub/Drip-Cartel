@@ -69,10 +69,12 @@ window.DC = (() => {
     pants: 'PICTURES/drip/tracksuit 900.jpeg',
     denimjkt: 'crop top .jpeg',
     cargo: 'PICTURES/cargo pants and t shirt.jpeg',
-    denimset: 'PICTURES/2 piece.jpeg',
+    denimset: 'crop top .jpeg',
     tee: 'PICTURES/drip/tshirt 300.jpeg',
     cap: 'PICTURES/cap.jpeg',
-    bag: 'PICTURES/drip/tshirt back view.jpeg'
+    hoodie: 'PICTURES/hoddie.jpeg',
+    'hoodie-trackpants': 'PICTURES/tracksuit set 1.jpeg',
+    croptee: 'crop top .jpeg'
   };
 
   async function products() {
@@ -91,12 +93,15 @@ window.DC = (() => {
         img: p.image_path ? imageUrl(p.image_path) : (LOCAL_PRODUCT_IMAGES[p.id] || 'PICTURES/drip/coverpage.jpeg'),
         img2: p.id === 'jacket' ? 'PICTURES/zip jacket backview.jpeg'
           : p.id === 'tee' ? 'PICTURES/tshirt back view.jpeg'
+          : p.id === 'cap' ? 'PICTURES/cap2.jpeg'
+          : p.id === 'beanie' ? 'PICTURES/beanie 2.jpeg'
           : p.id === 'denimset' ? 'PICTURES/cargo pants and t shirt.jpeg'
+          : p.id === 'hoodie-trackpants' ? 'PICTURES/drip/tracksuit set 2.jpeg'
           : undefined
       };
     });
   }
-  const SIZE_ORDER = ['One size', 'S', 'M', 'L', 'XL'];
+  const SIZE_ORDER = ['One size', 'S', 'M', 'L', 'XL', 'Other'];
   const sizeRank = s => { const i = SIZE_ORDER.indexOf(s); return i < 0 ? 99 : i; };
   const imageUrl = path => sb.storage.from('products').getPublicUrl(path).data.publicUrl;
 
