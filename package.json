@@ -1,0 +1,17 @@
+{
+  "name": "dripcartel2",
+  "version": "1.0.0",
+  "description": "DRIP CARTEL - It's More Than Just a Brand",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'No build step required for static site'",
+    "dev": "echo 'Use a local server to test'",
+    "lint": "echo 'No linter configured'"
+  },
+  "keywords": ["ecommerce", "fashion", "streetwear"],
+  "author": "DRIP CARTEL",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/speed-insights": "^1.0.12"
+  }
+}
